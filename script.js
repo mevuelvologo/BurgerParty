@@ -17,7 +17,7 @@ let q='',tab='packs',sort='n-asc';
 const tokens=()=>norm(q).replace(/combos?/g,'pack').split(/\s+/).filter(Boolean); // "combo" sigue funcionando como búsqueda
 const match=t=>{const h=norm(t);return tokens().every(k=>h.includes(k));};
 const prodText=p=>[p.title,p.brand,p.desc,CATEGORIES[p.cat],p.kw||''].join(' ');
-const packText=pk=>'pack '+pk.n+' '+pk.title+' '+pk.items.map(([id])=>prodText(P[id])).join(' ');
+const packText=pk=>'pack '+(pk.n||'')+' '+(pk.name||'')+' '+pk.title+' '+pk.items.map(([id])=>prodText(P[id])).join(' ');
 const relN={packs:0,build:0,list:0};
 const part=it=>({sum:it.reduce((a,[id,n])=>a+(P[id].price!=null?P[id].price*n:0),0),unk:it.filter(([id])=>P[id].price==null)});
 function related(){ // productos y packs relacionados con la búsqueda actual (misma categoría o "rel" cargado a mano)
@@ -47,7 +47,7 @@ function cells(pk){
   const H=[],B=[],O=[];
   pk.items.forEach(([id,n])=>{const p=P[id];
     if(p.stacks){for(let r=n;r>0;r-=4){const k=Math.min(4,r);H.push({t:'img',src:p.stacks[k]||p.stacks[4]});}}
-    else if(p.cat==='pan'){for(let r=n;r>0;r-=4)B.push({t:'buns',src:p.img,k:Math.min(4,r),n:p.title});}
+    else if(p.cat==='pan'&&!p.flat){for(let r=n;r>0;r-=4)B.push({t:'buns',src:p.img,k:Math.min(4,r),n:p.title});}
     else for(let i=0,m=Math.max(1,Math.ceil(n/(p.per||1)-1e-9));i<m;i++)O.push({t:'one',src:p.img||null,n:p.title});});
   const L=[];for(let i=0;i<Math.max(H.length,B.length);i++){if(H[i])L.push(H[i]);if(B[i])L.push(B[i]);}
   return L.concat(O);
@@ -61,8 +61,8 @@ function stage(pk){
   let html='';
   L.forEach((m,i)=>{const row=Math.floor(i/best.c),cnt=Math.min(best.c,N-row*best.c),x0=(100-(cnt*w+(cnt-1)*g))/2,cx=x0+(i%best.c)*(w+g),bot=(Hs-tot)/2+row*(h+g)+h,ar=(m.src&&AR[m.src])||1;
     if(m.t==='img')html+=`<img src="${m.src}" alt="" loading="lazy" style="${put(m,cx,bot-w/ar,w)}">`;
-    else if(m.t==='buns'){const hb=w/ar,d=Math.max((h-hb)/3,w*.05);
-      for(let j=0;j<m.k;j++)html+=`<img src="${m.src}" alt="" loading="lazy" style="${put(m,cx,bot-hb-(m.k-1-j)*d,w)}">`;}
+    else if(m.t==='buns'){const bw=w*1.1,hb=bw/ar,d=Math.max((h-hb)/3,w*.05);
+      for(let j=0;j<m.k;j++)html+=`<img src="${m.src}" alt="" loading="lazy" style="${put(m,cx-(bw-w)/2,bot-hb-(m.k-1-j)*d,bw)}">`;}
     else if(m.src){const iw=ar>=w/h?w:h*ar;html+=`<img src="${m.src}" alt="" loading="lazy" style="${put(m,cx+(w-iw)/2,bot-iw/ar,iw)}">`;}
     else{const q=Math.min(w,h)*.5;html+=`<span class="q" style="${put(m,cx+(w-q)/2,bot-q,q)}" title="Falta la foto: ${esc(m.n)}">?</span>`;}});
   return `<div class="stage" style="aspect-ratio:100/${Hs.toFixed(1)}">${html}</div>`;
@@ -71,10 +71,10 @@ function stage(pk){
 // ---------- PACKS ----------
 function packCard(pk){
   const t=total(pk.items);
-  const msg=t!=null?'Hola! Quiero el Pack '+pk.n+' - Precio: '+money(t):consultMsg('Pack '+pk.n);
+  const L=pk.name?'Pack '+pk.name:'Pack '+pk.n,msg=t!=null?'Hola! Quiero el '+L+' - Precio: '+money(t):consultMsg(L);
   const brands=[...new Set(pk.items.map(([id])=>P[id].brand))].map(logo).join('');
   return `<article class="pack" style="--c1:${pk.color[0]};--c2:${pk.color[1]};--ac:${pk.accent}">
-  <div class="pack-head"><span>PACK</span><b>${pk.n}</b></div><h3>${esc(pk.title)}</h3>
+  <div class="pack-head${pk.name?' named':''}"><span>PACK</span><b>${esc(pk.name||pk.n)}</b></div><h3>${esc(pk.title)}</h3>
   ${stage(pk)}
   <ul class="pack-items">${pk.items.map(([id,n])=>`<li><b>${fq(n,P[id])}</b> ${esc(P[id].title)}</li>`).join('')}</ul>
   <div class="pack-brands">${brands}</div>
@@ -83,7 +83,7 @@ function packCard(pk){
 function renderPacks(){
   const list=PACKS.filter(pk=>match(packText(pk))),[k,d]=sort.split('-');
   const key=pk=>k==='n'?pk.n:k==='p'?total(pk.items):burgers(pk);
-  list.sort((a,b)=>{const x=key(a),y=key(b);if(x==null&&y==null)return a.n-b.n;if(x==null)return 1;if(y==null)return -1;return(d==='asc'?x-y:y-x)||a.n-b.n;});
+  list.sort((a,b)=>{const x=key(a),y=key(b);if(x==null&&y==null)return (a.n??99)-(b.n??99);if(x==null)return 1;if(y==null)return -1;return(d==='asc'?x-y:y-x)||(a.n??99)-(b.n??99);});
   let html=list.map(packCard).join(''),rn=0;
   if(tokens().length){const rp=related().packs;rn=rp.length;
     if(!list.length)html+='<p class="empty">No encontramos packs con esa búsqueda.</p>';

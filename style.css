@@ -148,10 +148,15 @@ input,select{outline:none}
 /* tira de marcas del pie */
 
 /* logos: cada uno en una caja cuadrada invisible; llenan el alto o el ancho de la caja, con 10 px entre cajas */
-.pack-brands{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:10px;padding:6px 10px}
-.pack-brands img,.pack-brands .q{flex:1 1 0;min-width:0;max-width:44px;width:auto;height:auto;aspect-ratio:1/1;object-fit:contain}
-.brand-strip{display:flex;gap:10px;overflow-x:auto;max-width:920px;margin:0 auto 40px;padding:0 4px;scrollbar-width:none}
+.pack-brands{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:6px 10px}
+.pack-brands img,.pack-brands .q{flex:0 0 calc((100% - 20px)/3);min-width:0;max-width:44px;width:auto;height:auto;aspect-ratio:1/1;object-fit:contain}
+.brand-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:920px;margin:0 auto 40px;padding:0 4px}
 .brand-strip::-webkit-scrollbar{display:none}
 .brand{flex:0 0 auto;width:72px;height:72px;padding:0;background:none;cursor:pointer}
 .brand img,.brand .q{display:block;width:100%;height:100%;object-fit:contain;opacity:.92}
 .brand:hover img{opacity:1}
+
+/* packs con nombre en lugar de número */
+.pack-head.named{flex-direction:column;align-items:flex-start;gap:4px}
+.pack-head.named span{font-size:clamp(13px,3.4vw,16px)}
+.pack-head.named b{font-size:clamp(18px,4.8vw,26px);line-height:1.05;text-transform:uppercase}
