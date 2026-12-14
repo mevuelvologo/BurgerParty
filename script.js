@@ -82,7 +82,7 @@ function packCard(pk){
 }
 function renderPacks(){
   const list=PACKS.filter(pk=>match(packText(pk))),[k,d]=sort.split('-');
-  const key=pk=>k==='n'?pk.n:k==='p'?total(pk.items):burgers(pk);
+  const key=pk=>k==='n'?pk.n:k==='p'?total(pk.items):burgers(pk)||null;
   list.sort((a,b)=>{const x=key(a),y=key(b);if(x==null&&y==null)return (a.n??99)-(b.n??99);if(x==null)return 1;if(y==null)return -1;return(d==='asc'?x-y:y-x)||(a.n??99)-(b.n??99);});
   let html=list.map(packCard).join(''),rn=0;
   if(tokens().length){const rp=related().packs;rn=rp.length;
@@ -93,7 +93,8 @@ function renderPacks(){
 }
 
 // ---------- LISTA DE PRECIOS (solo consulta) ----------
-const lrow=p=>`<div class="lrow"><div><b>${esc(p.title)}</b><small>${esc(p.desc||'')}</small></div><div class="lp">${p.price==null?`<a class="consult" target="_blank" rel="noopener" href="${waLink(consultMsg(p.title))}">Consultar</a>`:`${money(p.price)}<small>por ${p.unit}</small>`}</div></div>`;
+const lg=p=>`<span class="lg">${logo(p.brand)}</span>`;
+const lrow=p=>`<div class="lrow">${lg(p)}<div><b>${esc(p.title)}</b><small>${esc(p.desc||'')}</small></div><div class="lp">${p.price==null?`<a class="consult" target="_blank" rel="noopener" href="${waLink(consultMsg(p.title))}">Consultar</a>`:`${money(p.price)}<small>por ${p.unit}</small>`}</div></div>`;
 function renderList(){
   let c=0;
   let html=Object.keys(CATEGORIES).map(k=>{const ps=PRODUCTS.filter(p=>p.cat===k&&match(prodText(p)));c+=ps.length;
