@@ -45,14 +45,17 @@ const PRODUCTS = [
 
 // items: [idProducto, cantidad]. color: fondo del pack (diferente en cada uno). accent: color del número.
 const PACKS = [
-  { n:1, title:'4 hamburguesas con pan y papas',          color:['#4a0a06','#a31a12'], accent:'#FFD400', items:[['paty',4],['bimbo',4],['coolmind',0.5]] },
-  { n:2, title:'8 hamburguesas con pan, papas y cheddar', color:['#052712','#0c5a2b'], accent:'#FFD400', items:[['paty',8],['bimbo',8],['coolmind',1],['cheddar',8]] },
-  { n:3, title:'60 hamburguesas con pan y aderezo',       color:['#06262a','#0b5559'], accent:'#00ff44', items:[['paty',60],['bimbo',60],['benidorm',1]] },
+  { n:1, title:'4 hamburguesas con pan y papas',          color:['#4a0a06','#a31a12'], accent:'#FFD400', items:[['ug83',4],['bimbo',4],['coolmind',0.5]] },
+  { n:2, title:'8 hamburguesas con pan, papas y cheddar', color:['#052712','#0c5a2b'], accent:'#FFD400', items:[['ug83',8],['bimbo',8],['coolmind',1],['cheddar',8]] },
+  { n:3, title:'60 hamburguesas con pan y aderezo',       color:['#06262a','#0b5559'], accent:'#00ff44', items:[['ug83',60],['bimbo',60],['benidorm',1]] },
   { n:4, title:'4 hamburguesas de pollo con pan',         color:['#16181c','#2d3138'], accent:'#FFD400', items:[['calisa',4],['bimbo',4]] },
   { n:5, title:'4 UG Gigantes con pan y papas',           color:['#0b2e1e','#1e5c3c'], accent:'#e0652a', items:[['uggig',4],['bimbo',4],['coolmind',0.5]] },
   { n:6, title:'4 hamburguesas con pan y Coca',           color:['#0a1a44','#17409a'], accent:'#e8933a', items:[['ug83',4],['bimbo',4],['coca',1]] },
   { n:7, title:'12 Paty Clásicos con pan y papas',        color:['#06293f','#0a5578'], accent:'#FFD400', items:[['paty',12],['fargo',12],['coolmind',1]] },
   { n:8, title:'8 Unión Ganadera con pan y papas',        color:['#1b2a06','#42650f'], accent:'#e0652a', items:[['uggig',8],['bimbo',8],['coolmind',1]] },
+  { n:9,  title:'4 Paty Clásicos con pan y papas',          color:['#3a0a24','#8a1a55'], accent:'#FFD400', items:[['paty',4],['bimbo',4],['coolmind',0.5]] },
+  { n:10, title:'8 Paty Clásicos con pan, papas y cheddar', color:['#1f1f3d','#3d3d8f'], accent:'#FFD400', items:[['paty',8],['bimbo',8],['coolmind',1],['cheddar',8]] },
+  { n:11, title:'60 Paty Clásicos con pan y aderezo',       color:['#3a2c05','#8a6a0a'], accent:'#ffffff', items:[['paty',60],['bimbo',60],['benidorm',1]] },
   { name:'Cuarto de Libra', title:'8 hamburguesas UG Gigantes con pan, cheddar, pepinillos y aderezo', color:['#3d1c06','#8a3b0a'], accent:'#FFD400', items:[['uggig',8],['fargo',8],['cheddar',8],['kukumber',1],['savora',1]] },
   { name:'Doble Carne Doble Cheddar', title:'8 hamburguesas finitas y 8 fetas de cheddar, con pan y Coca-Cola', color:['#2b0f3d','#5a2380'], accent:'#ff7ab6', items:[['ug55',8],['cheddar',8],['bimbo',4],['coca',1]] },
   { name:'Pancho 1', title:'24 salchichas con pan, papas Slice y Maicitos', color:['#07324a','#0e6fa8'], accent:'#FFD400', items:[['salch',24],['fargos',24],['slice',1],['maicitos',1]] },
